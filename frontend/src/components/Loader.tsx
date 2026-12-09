@@ -2,59 +2,33 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import { SCENE_READY_EVENT, isSceneReady } from "@/lib/sceneReady";
+
+const WELCOME_MESSAGE = "WELCOME ABOARD. LET'S DIVE INTO SPACE.";
 
 export default function Loader() {
   const reduce = useReducedMotion();
-  const [value, setValue] = useState(0);
+  const [typedMessage, setTypedMessage] = useState("");
   const [done, setDone] = useState(false);
 
   useEffect(() => {
     if (reduce) return;
 
-    const flags = {
-      fonts: false,
-      scene: isSceneReady(),
-      page: document.readyState === "complete",
-    };
-    document.fonts.ready.then(() => {
-      flags.fonts = true;
-    });
-    const onScene = () => {
-      flags.scene = true;
-    };
-    const onLoad = () => {
-      flags.page = true;
-    };
-    window.addEventListener(SCENE_READY_EVENT, onScene);
-    window.addEventListener("load", onLoad);
+    let index = 0;
+    const typing = window.setInterval(() => {
+      index += 1;
+      setTypedMessage(WELCOME_MESSAGE.slice(0, index));
 
-    let raf = 0;
-    let timer = 0;
-    let shown = 0;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const target =
-        now - start > 4000
-          ? 100
-          : (flags.fonts ? 34 : 0) + (flags.scene ? 33 : 0) + (flags.page ? 33 : 0);
-      shown += (target - shown) * 0.1;
-      if (target - shown < 0.5) shown = target;
-      setValue(Math.round(shown));
-      if (shown >= 100) {
-        timer = window.setTimeout(() => setDone(true), 300);
-        return;
+      if (index >= WELCOME_MESSAGE.length) {
+        window.clearInterval(typing);
       }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
+    }, 42);
+
+    // Show the welcome panel for 2.7 seconds before revealing the portfolio.
+    const finish = window.setTimeout(() => setDone(true), 2700);
 
     return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(timer);
-      window.removeEventListener(SCENE_READY_EVENT, onScene);
-      window.removeEventListener("load", onLoad);
+      window.clearInterval(typing);
+      window.clearTimeout(finish);
     };
   }, [reduce]);
 
@@ -66,22 +40,37 @@ export default function Loader() {
         <motion.div
           key="loader"
           role="status"
-          aria-label="Loading"
+          aria-label="Welcome aboard. Let's dive into space."
           className="loader blueprint fixed inset-0 z-[100] flex flex-col justify-between p-[clamp(20px,5vw,64px)] text-paper"
           exit={{ y: "-100%" }}
-          transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
         >
           <span className="font-medium text-mint">A.O. Boulouh — Portfolio</span>
-          <div aria-hidden="true">
-            <p className="text-[clamp(5rem,22vw,16rem)] font-extrabold leading-[0.85] tracking-[-0.05em] tabular-nums">
-              {value}
-              <span className="text-mint">%</span>
+
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.35em] text-mint sm:text-sm">
+              A new journey begins
             </p>
-            <div className="mt-6 h-1 w-full bg-paper/20">
-              <div className="h-full bg-mint" style={{ width: `${value}%` }} />
-            </div>
+            <h1 className="min-h-[2.2em] text-[clamp(2.5rem,9vw,7.5rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.055em]">
+              {typedMessage}
+              <motion.span
+                aria-hidden="true"
+                className="ml-1 inline-block text-mint"
+                animate={{ opacity: [1, 0, 1] }}
+                transition={{ duration: 0.8, repeat: Infinity, ease: "steps(1)" }}
+              >
+                |
+              </motion.span>
+            </h1>
+            <p className="mt-7 text-sm font-medium tracking-[0.18em] text-paper/65 sm:text-base">
+              CODE · CREATIVITY · CYBERSECURITY
+            </p>
           </div>
-          <span className="font-medium opacity-80">Loading assets…</span>
+
+          <div className="flex items-center justify-between gap-4 text-xs font-medium uppercase tracking-[0.2em] text-paper/70 sm:text-sm">
+            <span>Exploring the digital universe</span>
+            <span className="text-mint">Entering portfolio…</span>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
