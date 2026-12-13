@@ -11,6 +11,7 @@ import Reveal from "@/components/motion/Reveal";
 import Magnetic from "@/components/motion/Magnetic";
 import CountUp from "@/components/motion/CountUp";
 import HeroBadgeLoader from "@/components/HeroBadgeLoader";
+import ClickHint from "@/components/ClickHint";
 import SocialLinks from "@/components/SocialLinks";
 
 export default function Hero() {
@@ -31,6 +32,8 @@ export default function Hero() {
       <div className="absolute inset-y-0 left-1/2 z-0 w-screen -translate-x-1/2">
         <HeroBadgeLoader />
       </div>
+
+      <ClickHint />
 
       <div className="pointer-events-none relative z-10 max-lg:mt-[340px] lg:max-w-[52%]">
         <Reveal y={16}>
