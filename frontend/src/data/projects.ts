@@ -37,10 +37,10 @@ challenges: [
 ],
   },
   {
-    slug: "lumiere-boutique",
+    slug: "viola-boutique",
     securityNote: "Single-super-admin model: only the client can create or remove staff admins, and registering a second super admin fails by design. Email OTP at signup.",
     number: "02",
-    title: "Lumière Boutique",
+    title: "Viola Boutique",
     kind: "E-commerce · Client project",
     summary: "Modest-fashion storefront built for a real client.",
     bullets: [
@@ -137,6 +137,70 @@ challenges: ["Worked around Apollo free-plan endpoint restrictions and API authe
     bullets: ["My first complete full-stack project."],
     tags: [{ name: "JavaScript" }, { name: "Node.js" }, { name: "PostgreSQL" }],
   },
-];
+  {
+    slug: "dexai",
+    securityNote: "Built for defensive research: low-confidence predictions are routed to a REVIEW outcome instead of being presented as confirmed attacks, and SHAP explanations show which DNS features drive each decision.",
+    number: "01",
+    title: "DEXAI - Reliable DNS exfiltration detection",
+    kind: "Research project - AI & Cybersecurity - 2026",
+    featured: true,
+    summary:
+      "Confidence-aware and explainable machine learning for DNS data exfiltration detection under changing traffic conditions.",
+    bullets: [
+      "Three-outcome decision: BENIGN, MALICIOUS or REVIEW, so uncertain predictions are not forced into a class.",
+      "Confidence calibration (sigmoid, isotonic), selective classification and SHAP explainability.",
+      "Interactive Streamlit dashboard for experiments and results.",
+    ],
+    tags: [
+      { name: "Python" }, { name: "scikit-learn" }, { name: "XGBoost" },
+      { name: "SHAP" }, { name: "Streamlit" }, { name: "Cybersecurity", tone: "coral" },
+    ],
+    year: "2026",
+    role: "Author & developer",
+    overview:
+      "DEXAI investigates whether machine-learning-based DNS exfiltration detection can become more transparent and reliable when traffic conditions differ from the training data. Rather than another binary classifier, it measures how trustworthy each prediction is and lets the system abstain when it is not.",
+    highlights: [
+      "Baseline models (Logistic Regression, Random Forest, XGBoost) compared under the same evaluation protocol on the CIC-Bell-DNS-EXF-2021 dataset.",
+      "Calibration analysis with Brier score, expected calibration error and reliability diagrams.",
+      "Selective classification with a REVIEW outcome, evaluated through coverage versus selective risk.",
+      "SHAP global and local explanations to check which DNS features the models rely on.",
+      "Streamlit dashboard covering detection, reliability, selective classification and explainability.",
+    ],
+    challenges: [
+      "Avoiding leakage: preprocessing and calibration are fitted on training and validation data only, never on the test set.",
+      "Distribution shift: heavy-versus-light attacks are not treated as a shift by default, since collection conditions can confound the comparison.",
+    ],
+  },
+  {
+    slug: "patch-management",
+    securityNote: "Risk-based patch prioritisation (severity x exposure x machine criticality) with audit trails, so every deployment can be traced to who ran it and when.",
+    number: "02",
+    title: "AI Patch Management Agent",
+    kind: "Team project - ESTIN - Project management course",
+    summary:
+      "Centralised platform that inventories machines, detects outdated software and missing patches, prioritises risk and deploys fixes remotely.",
+    bullets: [
+      "Inventory of machines and installed software, with detection of vulnerable versions.",
+      "Risk score from severity, exposure and machine criticality to decide what to patch first.",
+      "Remote deployment with verification, plus audit logs.",
+    ],
+    tags: [
+      { name: "Python" }, { name: "osquery" }, { name: "Ansible" },
+      { name: "LangGraph" }, { name: "Cybersecurity", tone: "coral" },
+    ],
+    year: "2026",
+    role: "Team lead (team of 6)",
+    overview:
+      "Small and mid-sized companies rarely have the staff to check every machine for outdated software. This project gives an admin one place to see what is vulnerable, decide what to fix first and push the fixes out.",
+    highlights: [
+      "Agent collecting machine and software inventory.",
+      "Detection of outdated software and missing patches, with severity levels.",
+      "Risk prioritisation: critical now, high within 24 hours, medium scheduled, low optional.",
+      "Deployment with a result per machine and audit logs.",
+    ],
+    challenges: [
+      "Coordinating a team of six around a shared API contract so work could move in parallel.",
+    ],
+  },];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

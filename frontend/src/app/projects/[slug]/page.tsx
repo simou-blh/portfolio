@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import DetailShell, { Block, BulletList } from "@/components/DetailShell";
 import Tag from "@/components/Tag";
 import { projects, getProject } from "@/data/projects";
+import { trackOf } from "@/data/tracks";
 
 export const dynamicParams = false; // static export: only known slugs exist
 
@@ -24,8 +25,10 @@ export default async function ProjectPage({ params }: Props) {
   const i = projects.findIndex((x) => x.slug === slug);
   if (i === -1) notFound();
   const p = projects[i];
-  const prev = projects[i - 1];
-  const next = projects[i + 1];
+  const group = projects.filter((x) => trackOf(x) === trackOf(p));
+  const gi = group.findIndex((x) => x.slug === slug);
+  const prev = group[gi - 1];
+  const next = group[gi + 1];
 
   return (
     <DetailShell

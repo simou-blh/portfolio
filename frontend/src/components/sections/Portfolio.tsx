@@ -8,6 +8,7 @@ import TechIcon from "@/components/TechIcon";
 import Tilt from "@/components/motion/Tilt";
 import CertificateModal from "@/components/CertificateModal";
 import { projects } from "@/data/projects";
+import { trackOf } from "@/data/tracks";
 import { certifications, skillGroups, type Certification } from "@/data/skills";
 import { useSide } from "@/lib/side";
 
@@ -60,8 +61,10 @@ const tabs: { id: TabId; label: string; icon: ReactNode }[] = [
 
 function ProjectsPanel() {
   const side = useSide();
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects
+  const track = side === "sec" ? "cyber" : "dev";
+  const visible = projects.filter((p) => trackOf(p) === track);
+  const featured = visible.filter((p) => p.featured);
+  const rest = visible
     .filter((p) => !p.featured)
     .map((p, i) => ({ p, i }))
     .sort((a, b) => {

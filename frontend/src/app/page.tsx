@@ -5,6 +5,7 @@ import Journey from "@/components/sections/Journey";
 import Portfolio from "@/components/sections/Portfolio";
 import Contact from "@/components/sections/Contact";
 import Music from "@/components/sections/Music";
+import GamesSection from "@/components/GamesSection";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <Portfolio />
       </main>
       <Music />
+      <GamesSection />
       <Contact />
     </div>
   );

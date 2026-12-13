@@ -4,12 +4,15 @@ import Section from "@/components/Section";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/motion/Reveal";
 import { projects } from "@/data/projects";
+import { trackOf } from "@/data/tracks";
 import { useSide } from "@/lib/side";
 
 export default function Projects() {
   const side = useSide();
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects
+  const track = side === "sec" ? "cyber" : "dev";
+  const visible = projects.filter((p) => trackOf(p) === track);
+  const featured = visible.filter((p) => p.featured);
+  const rest = visible
     .filter((p) => !p.featured)
     .map((p, i) => ({ p, i }))
     .sort((a, b) => {
