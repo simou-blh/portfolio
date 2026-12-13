@@ -10,7 +10,7 @@ import { useSide } from "@/lib/side";
 
 const languages = [
   { name: "Arabic", level: "Fluent" },
-  { name: "French", level: "B2" },
+  { name: "French", level: "C1" },
   { name: "English", level: "B2" },
   { name: "German", level: "A2" },
 ];

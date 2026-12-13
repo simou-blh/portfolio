@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
@@ -24,7 +24,7 @@ export default function Loader() {
     }, 42);
 
     // Show the welcome panel for 2.7 seconds before revealing the portfolio.
-    const finish = window.setTimeout(() => setDone(true), 2700);
+    const finish = window.setTimeout(() => setDone(true), 5000);
 
     return () => {
       window.clearInterval(typing);
@@ -45,7 +45,7 @@ export default function Loader() {
           exit={{ y: "-100%" }}
           transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
         >
-          <span className="font-medium text-mint">A.O. Boulouh — Portfolio</span>
+          <span className="font-medium text-mint">A.O.Boulouh Portfolio</span>
 
           <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.35em] text-mint sm:text-sm">
@@ -57,7 +57,7 @@ export default function Loader() {
                 aria-hidden="true"
                 className="ml-1 inline-block text-mint"
                 animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 0.8, repeat: Infinity, ease: "steps(1)" }}
+                transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
               >
                 |
               </motion.span>
@@ -69,10 +69,12 @@ export default function Loader() {
 
           <div className="flex items-center justify-between gap-4 text-xs font-medium uppercase tracking-[0.2em] text-paper/70 sm:text-sm">
             <span>Exploring the digital universe</span>
-            <span className="text-mint">Entering portfolio…</span>
+            <span className="text-mint">Entering portfolio</span>
           </div>
         </motion.div>
       )}
     </AnimatePresence>
   );
 }
+
+
