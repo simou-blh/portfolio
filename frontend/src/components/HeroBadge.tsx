@@ -94,7 +94,7 @@ function Clasp() {
         <torusGeometry args={[0.055, 0.016, 12, 32]} />
       </mesh>
       {/* crimp plate */}
-      <RoundedBox args={[0.3, 0.3, 0.07]} radius={0.035} smoothness={4} position={[0, T + 0.64, 0]} material={metal} />
+      <RoundedBox args={[0.4, 0.3, 0.07]} radius={0.035} smoothness={4} position={[0, T + 0.64, 0]} material={metal} />
       <mesh position={[0, T + 0.6, 0]} material={dark}>
         <boxGeometry args={[0.2, 0.05, 0.075]} />
       </mesh>
@@ -126,6 +126,8 @@ function Band({ textures }: { textures: Textures | null }) {
   const [rot] = useState(() => new THREE.Vector3());
   const [lerp1] = useState(() => new THREE.Vector3());
   const [lerp2] = useState(() => new THREE.Vector3());
+  const [tuck] = useState(() => new THREE.Vector3());
+  const [tq] = useState(() => new THREE.Quaternion());
   const lerpReady = useRef(false);
   const down = useRef({ x: 0, y: 0, t: 0 });
 
@@ -182,7 +184,12 @@ function Band({ textures }: { textures: Textures | null }) {
         const clamped = Math.max(0.1, Math.min(1, l.distanceTo(t as THREE.Vector3)));
         l.lerp(t as THREE.Vector3, Math.min(1, delta * (minSpeed + clamped * (maxSpeed - minSpeed))));
       });
-      curve.points[0].copy(j3.current.translation() as THREE.Vector3);
+      // tuck the strap end inside the crimp plate, along the card's own axis,
+      // so the (slanted) end cap is always hidden behind the plate
+      const cq = card.current.rotation();
+      tq.set(cq.x, cq.y, cq.z, cq.w);
+      tuck.set(0, -0.28, 0).applyQuaternion(tq).add(j3.current.translation() as THREE.Vector3);
+      curve.points[0].copy(tuck);
       curve.points[1].copy(lerp2);
       curve.points[2].copy(lerp1);
       curve.points[3].copy(fixed.current.translation() as THREE.Vector3);
@@ -262,7 +269,7 @@ function Band({ textures }: { textures: Textures | null }) {
           </group>
         </RigidBody>
       </group>
-      <mesh ref={band} frustumCulled={false}>
+      <mesh ref={band} frustumCulled={false} position={[0, 0, -0.06]}>
         <meshLineGeometry />
         <meshLineMaterial
           args={[{ resolution: res, lineWidth: STRAP_LW }]}

@@ -121,8 +121,8 @@ export async function composeStrap(side: Side): Promise<HTMLCanvasElement> {
   try {
     await document.fonts.ready;
   } catch {}
-  const W = 640;
-  const H = 128;
+  const W = 1280;
+  const H = 256;
   const c = document.createElement("canvas");
   c.width = W;
   c.height = H;
@@ -134,23 +134,38 @@ export async function composeStrap(side: Side): Promise<HTMLCanvasElement> {
   grad.addColorStop(1, sec ? "#2a0509" : "#0d2a8a");
   g.fillStyle = grad;
   g.fillRect(0, 0, W, H);
-  // edge stitching
+
+  // stitching: only along the long edges, and the dash period (32px) divides W,
+  // so the repeat seam stays invisible
   g.strokeStyle = sec ? "rgba(255,90,110,0.55)" : "rgba(143,184,255,0.6)";
-  g.lineWidth = 3;
-  g.setLineDash([10, 8]);
-  g.strokeRect(0, 10, W, H - 20);
+  g.lineWidth = 6;
+  g.setLineDash([16, 16]);
+  g.beginPath();
+  g.moveTo(0, 22);
+  g.lineTo(W, 22);
+  g.moveTo(0, H - 22);
+  g.lineTo(W, H - 22);
+  g.stroke();
   g.setLineDash([]);
+
+  // name only, centred, shrunk to always fit inside the tile
   const stack =
     getComputedStyle(document.documentElement).getPropertyValue("--font-bricolage").trim() || "system-ui, sans-serif";
-  g.font = `800 46px ${stack}`;
+  const label = "AHMED OUASSIM BOULOUH";
+  let size = 92;
+  g.font = `800 ${size}px ${stack}`;
+  const maxW = W * 0.9;
+  const w = g.measureText(label).width;
+  if (w > maxW) {
+    size = Math.floor((size * maxW) / w);
+    g.font = `800 ${size}px ${stack}`;
+  }
+  g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillStyle = "#ffffff";
-  g.fillText("AHMED OUASSIM BOULOUH", 14, H / 2 + 2);
-  g.fillStyle = sec ? "#ff3b4e" : "#7fd6ff";
-  g.fillText(sec ? "#" : "</>", W - 62, H / 2 + 2);
+  g.fillText(label, W / 2, H / 2 + 4);
   return c;
 }
-
 export function toStrapTexture(canvas: HTMLCanvasElement) {
   const t = new THREE.CanvasTexture(canvas);
   t.colorSpace = THREE.SRGBColorSpace;
