@@ -193,7 +193,7 @@ function Band({ textures }: { textures: Textures | null }) {
       curve.points[1].copy(lerp2);
       curve.points[2].copy(lerp1);
       curve.points[3].copy(fixed.current.translation() as THREE.Vector3);
-      (band.current.geometry as MeshLineGeometry).setPoints(curve.getPoints(32));
+      (band.current.geometry as MeshLineGeometry).setPoints(curve.getPoints(24));
 
       ang.copy(card.current.angvel() as THREE.Vector3);
       rot.copy(card.current.rotation() as unknown as THREE.Vector3);
@@ -314,7 +314,7 @@ export default function HeroBadge({ active = true }: { active?: boolean }) {
   return (
     <Canvas
       camera={{ position: [0, 0, 12], fov: FOV }}
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
       gl={{ alpha: true, antialias: true }}
       frameloop={active ? "always" : "never"}
       style={{ opacity: textures ? 1 : 0, transition: "opacity 0.7s ease", touchAction: "pan-y" }}
@@ -324,7 +324,7 @@ export default function HeroBadge({ active = true }: { active?: boolean }) {
       <Physics gravity={[0, -40, 0]} timeStep={1 / 60} paused={!active}>
         <Band textures={textures} />
       </Physics>
-      <Environment blur={0.75}>
+      <Environment blur={0.75} frames={1} resolution={256}>
         <color attach="background" args={["black"]} />
         <Lightformer intensity={2} color="white" position={[0, -1, 5]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
         <Lightformer intensity={3} color="white" position={[-1, -1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
